@@ -34,7 +34,7 @@ certificate-service template.
 
 | Method and path | Access | Purpose |
 |---|---|---|
-| `GET /api/v1/reviews/courses/{courseId}` | public | Paged list of active reviews, 20 per page (no explicit sort order yet, see [Known Issues and Roadmap](Known-Issues-and-Roadmap)) |
+| `GET /api/v1/reviews/courses/{courseId}` | public | Paged list of active reviews, **newest first** (id as a tie-break so paging never repeats or skips a review), 20 per page |
 | `GET /api/v1/reviews/courses/{courseId}/summary` | public | Average rating and review count |
 | `POST /api/v1/reviews/courses/{courseId}` | signed in | Create or update your review (201 or 200); 403 if not enrolled |
 | `PUT /api/v1/reviews/{reviewId}` | owner | Edit |

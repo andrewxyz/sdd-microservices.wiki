@@ -13,7 +13,8 @@ are the useful parts.
 - **The `clarify` step was skipped for specs 007 and 008.** The constitution says every spec goes through
   specify, clarify, plan, tasks and implement. The shortcut worked here, but it is a deviation.
 - **Specs can state things the code does not do.** Spec 008 assumed reviews are listed newest first; the
-  implementation sets no sort order. Writing the wiki surfaced this (see [Known Issues and Roadmap](Known-Issues-and-Roadmap)).
+  implementation set no sort order, so paging was not stable. Writing this wiki surfaced it, a failing test
+  proved it, and it is now fixed (see [Known Issues and Roadmap](Known-Issues-and-Roadmap)).
 - **Copying a template blindly adds machinery.** The certificate-service pattern includes an outbox and a
   RabbitMQ listener. review-service needs neither, and the plan said so explicitly instead of copying.
 

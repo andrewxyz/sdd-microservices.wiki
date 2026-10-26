@@ -8,7 +8,7 @@ known to be unfinished and the planned path. Details and trade-offs are in
 
 | # | Issue | Status |
 |---|---|---|
-| 1 | **Review list has no explicit sort order.** `GET /reviews/courses/{id}` pages results without a sort, so the order is not guaranteed and paging could repeat or skip rows. Spec 008 assumed newest first. | Open, easy fix: sort by `createdAt` descending (with `id` as a tie-break) |
+| 1 | ~~Review list had no explicit sort order~~ (paging could repeat or skip rows; spec 008 assumed newest first). | **Fixed** (commit `ea2fd6c`): sorted by `createdAt` descending with `id` as a tie-break, with an integration test that pages through reviews saved oldest first |
 | 2 | **CORS workaround deviates from constitution XIII.** `http://localhost:9100` was added to the gateway's allowed origins because nginx forwards `Host` without the port. The calls are same-origin, so no origin should be needed. | Open: forward `Host: $http_host` (or forwarded headers), remove the origin, add a smoke test |
 | 3 | **Tailwind CSS deviates from constitution XI** ("plain CSS, no UI framework"). Adopted at the owner's request. | Open: amend the constitution or revert |
 | 4 | **`up.sh` can report "Platform is up" with zero containers.** | Open: fail on zero running or any missing service |
