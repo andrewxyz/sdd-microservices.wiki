@@ -16,6 +16,7 @@
 **Method**
 - [Spec-Driven Development](Spec-Driven-Development)
 - [Tooling Experiments](Tooling-Experiments)
+- [Security Audits](Security-Audits)
 - [Lessons Learned](Lessons-Learned)
 - [Known Issues and Roadmap](Known-Issues-and-Roadmap)
 
