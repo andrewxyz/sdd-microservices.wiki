@@ -59,4 +59,4 @@ frontend/
 
 ## Theme
 
-The look (currently Neumorphism, light only) is defined by semantic tokens in `frontend/src/styles.css`; components never use raw palette colours. See [UI/UX Pro Max](UI-UX-Pro-Max) for how it was chosen, the accessibility trade-offs and how to change it.
+The look (currently Shopify Polaris, light only) is defined by semantic tokens in `frontend/src/styles.css`; components never use raw palette colours. See [UI/UX Pro Max](UI-UX-Pro-Max) for how it was chosen, the accessibility trade-offs and how to change it.
