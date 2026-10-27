@@ -36,6 +36,7 @@ Repository: <https://github.com/andrewxyz/sdd-microservices>
 | Read about the reviews feature end to end | [Reviews Feature](Reviews-Feature) |
 | See the AI tooling experiments (graphify, Obsidian, Playwright) and their honest results | [Tooling Experiments](Tooling-Experiments) |
 | Read the security audit results and what they mean | [Security Audits](Security-Audits) |
+| See how the repo keeps AI sessions reliable (CLAUDE.md, feature list, progress log) | [Harness Engineering](Harness-Engineering) |
 | Learn what went wrong and what was learned | [Lessons Learned](Lessons-Learned) |
 | See what is unfinished and what comes next | [Known Issues and Roadmap](Known-Issues-and-Roadmap) |
 

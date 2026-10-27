@@ -17,6 +17,7 @@
 - [Spec-Driven Development](Spec-Driven-Development)
 - [Tooling Experiments](Tooling-Experiments)
 - [Security Audits](Security-Audits)
+- [Harness Engineering](Harness-Engineering)
 - [Lessons Learned](Lessons-Learned)
 - [Known Issues and Roadmap](Known-Issues-and-Roadmap)
 
