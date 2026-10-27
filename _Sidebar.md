@@ -8,6 +8,7 @@
 - [Services](Services)
 - [Frontend](Frontend)
 - [Reviews Feature](Reviews-Feature)
+- [Instructor Dashboard](Instructor-Dashboard)
 
 **Use**
 - [Getting Started](Getting-Started)

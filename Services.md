@@ -53,6 +53,10 @@ at <http://localhost:9825>. A redelivered event never sends a second email; a fa
 three times, then set aside in a dead-letter queue. No gateway route. Calls `auth-service` for the email
 address and `course-service` for the title. Database: `notification` (a sent-notification log for de-duplication).
 
+### analytics-service (9008)
+Read model behind the instructor dashboard. See [Instructor Dashboard](Instructor-Dashboard) for the details.
+Consumes `payment.succeeded`, `enrollment.created`, `course.completed` and `certificate.issued`; database `analytics`.
+
 ### review-service (9006)
 Ratings and reviews. See [Reviews Feature](Reviews-Feature) for the details.
 - Public: `GET /reviews/courses/{courseId}`, `GET /reviews/courses/{courseId}/summary`, `GET /reviews/summaries?courseIds=a,b,c` (batch, up to 50)
@@ -70,6 +74,7 @@ Ratings and reviews. See [Reviews Feature](Reviews-Feature) for the details.
 | certificate | course | `certificate.issued` | `course.completed` |
 | review | enrollment | none | none |
 | notification | auth, course | none | `enrollment.created`, `certificate.issued` |
+| analytics | course (at query time only) | none | `payment.succeeded`, `enrollment.created`, `course.completed`, `certificate.issued` |
 
 Every Feign client has timeouts, a Resilience4j circuit breaker and a fallback, and every Feign client has
 a contract test.
