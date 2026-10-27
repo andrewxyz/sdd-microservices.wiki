@@ -56,3 +56,7 @@ frontend/
 - The nginx container sends `Content-Security-Policy: default-src 'self'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`.
 - `index.html` is served with `Cache-Control: no-cache` so browsers pick up a new build after a deploy (a stale bundle was found during browser testing; see [Lessons Learned](Lessons-Learned)).
 - The colourful design (gradient headers, level badges, status pills) came from migrating to Tailwind v4 at the owner's request. Constitution XI still says plain CSS, so the deviation is recorded in [Known Issues and Roadmap](Known-Issues-and-Roadmap).
+
+## Theme
+
+The look (currently Neumorphism, light only) is defined by semantic tokens in `frontend/src/styles.css`; components never use raw palette colours. See [UI/UX Pro Max](UI-UX-Pro-Max) for how it was chosen, the accessibility trade-offs and how to change it.
