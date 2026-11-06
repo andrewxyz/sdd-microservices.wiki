@@ -39,6 +39,8 @@ starts anything. A cold start (no images yet) took about **457 s** when measured
 | Config server | <http://localhost:9888> |
 | RabbitMQ console | <http://localhost:9673> |
 | Mailpit (captured emails) | <http://localhost:9825> |
+| Grafana (dashboards and alerts; needs `GRAFANA_ADMIN_USER` and `GRAFANA_ADMIN_PASSWORD` in `.env`) | <http://localhost:9030> |
+| Prometheus (metrics, scrape targets) | <http://localhost:9090> |
 
 ## First steps in the app
 

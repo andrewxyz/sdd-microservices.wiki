@@ -79,6 +79,8 @@ All host ports are in the 9xxx range (set by the constitution; `scripts/up.sh` c
 | PostgreSQL | 9432 |
 | RabbitMQ AMQP / management | 9672 / 9673 |
 | Mailpit SMTP / web UI | 9025 / 9825 |
+| Prometheus | 9090 |
+| Grafana | 9030 (container port 3000) |
 
 ## Key flows
 

@@ -23,7 +23,7 @@ known to be unfinished and the planned path. Details and trade-offs are in
 - **Spring Boot 3.5 and Spring Cloud 2025.0** are the final open-source releases of their lines (an accepted risk in the constitution). A move to Spring Boot 4 / Spring Cloud 2025.1 should happen before production.
 - **JWTs are signed with HS256** and one secret shared by auth-service and the gateway. Asymmetric signing with a JWKS endpoint would stop a leaked gateway from minting tokens.
 - **Rate limiting is in memory per gateway instance**, so N replicas allow N times the intended limit.
-- **No cache, no tracing, no metrics dashboards.** Observability is structured logs with correlation IDs and health probes.
+- **No cache, no tracing, no log aggregation.** Metrics are covered by Prometheus and Grafana (see [Monitoring](Monitoring)), but traces and searchable logs are not: logs are read with `docker compose logs`. Alerts show in Grafana only and are not sent to email or chat.
 - **Single nodes** for PostgreSQL, RabbitMQ and Eureka; no backups or high availability.
 - **Config server reads the working tree**, not a Git-backed repository.
 - **Payments and email are simulated** (test tokens and Mailpit).
@@ -34,8 +34,8 @@ known to be unfinished and the planned path. Details and trade-offs are in
 
 | Phase | Theme | Highlights |
 |---|---|---|
-| 0 | Harden what exists (1 to 2 weeks) | Fix the open issues above; DLQ depth alerting and a runbook |
-| 1 | Production foundations (3 to 5 weeks; needs constitution amendments) | Asymmetric JWT signing, Spring Boot 4 upgrade, Redis-backed rate limiting, Git-backed config and a secrets manager, observability (OpenTelemetry, Prometheus, Grafana, log aggregation) |
+| 0 | Harden what exists (1 to 2 weeks) | Fix the open issues above; a runbook (DLQ depth alerting is done, see [Monitoring](Monitoring)) |
+| 1 | Production foundations (3 to 5 weeks; needs constitution amendments) | Asymmetric JWT signing, Spring Boot 4 upgrade, Redis-backed rate limiting, Git-backed config and a secrets manager, observability: tracing (OpenTelemetry) and log aggregation (Prometheus and Grafana are done, see [Monitoring](Monitoring)) |
 | 2 | First production deployment (3 to 4 weeks) | Managed PostgreSQL with HA, quorum-queue RabbitMQ, TLS, WAF, images built in CI |
 | 3 | Real-world integrations (2 to 4 weeks) | A real payment provider with signed, idempotent webhooks and reconciliation; a transactional email provider (Mailpit stays for local and CI) |
 | 4 | Scale the hot paths (driven by metrics) | HTTP caching and a CDN for the catalog, a read replica, consumer scaling on queue depth, local read models fed by catalog events instead of Feign lookups |

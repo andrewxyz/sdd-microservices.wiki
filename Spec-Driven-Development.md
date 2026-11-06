@@ -36,7 +36,7 @@ Thirteen principles, enforced by review and, in several cases, by tests.
 | V | Sync and async communication | Feign with circuit breakers; events on one topic exchange with an envelope, idempotent consumers, DLQs |
 | VI | **Test-first quality (non-negotiable)** | Tests written and seen to fail first; Testcontainers, never H2 |
 | VII | Security and secrets | BCrypt, short-lived JWTs, no committed secrets |
-| VIII | Errors and observability | RFC 7807 with a `correlationId`; health probes; structured logs |
+| VIII | Errors and observability | RFC 7807 with a `correlationId`; health probes; structured logs; a Prometheus scrape endpoint on every service, with dashboards and alerts as committed config (v1.4.0) |
 | IX | Conventions | `/api/v1` paths, Flyway migrations, versions only in the parent POM, the 9xxx port map |
 | X | Simplicity | The simplest design that meets the spec; no new technology without an amendment |
 | XI | Frontend stack | React 19, strict TypeScript, Vite, React Router; no UI framework, no state library |
@@ -46,7 +46,7 @@ Thirteen principles, enforced by review and, in several cases, by tests.
 Every plan must include a **Constitution Check**, and any deviation must be written down with a
 justification. The constitution was ratified at v1.0.0 on 17 October and amended as the project grew
 (v1.1.0 added root files, health probes and WireMock; v1.2.0 added the frontend principles; a later patch
-recorded review-service as built).
+recorded review-service as built; v1.4.0 approved Prometheus, Grafana and the Micrometer registry for observability, see [Monitoring](Monitoring)).
 
 ## The specs
 

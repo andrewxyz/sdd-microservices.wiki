@@ -18,6 +18,7 @@ Repository: <https://github.com/andrewxyz/sdd-microservices>
 | Data | PostgreSQL 16, one database per service, Flyway migrations |
 | Messaging | RabbitMQ 4.3, one topic exchange `learning.events` |
 | Email | Mailpit (local capture only) |
+| Monitoring | Prometheus (metrics, 24 h history) and Grafana (2 dashboards, 3 alerts), provisioned from files |
 | Packaging | Docker Compose, one command to start everything |
 | Services | 3 infrastructure + 7 business + 1 echo/verification service |
 | Specs | 8 (001 to 008), each with spec, plan, tasks and contracts |
@@ -34,6 +35,7 @@ Repository: <https://github.com/andrewxyz/sdd-microservices>
 | Understand the working method and the rules | [Spec-Driven Development](Spec-Driven-Development) |
 | See how it is tested | [Testing](Testing) |
 | Read about the reviews feature end to end | [Reviews Feature](Reviews-Feature) |
+| Watch the platform with Prometheus and Grafana (dashboards, alerts, queries, every code change) | [Monitoring](Monitoring) |
 | See the AI tooling experiments (graphify, Obsidian, Playwright) and their honest results | [Tooling Experiments](Tooling-Experiments) |
 | Read the security audit results and what they mean | [Security Audits](Security-Audits) |
 | See how the repo keeps AI sessions reliable (CLAUDE.md, feature list, progress log) | [Harness Engineering](Harness-Engineering) |

@@ -9,6 +9,7 @@
 - [Frontend](Frontend)
 - [Reviews Feature](Reviews-Feature)
 - [Instructor Dashboard](Instructor-Dashboard)
+- [Monitoring](Monitoring)
 
 **Use**
 - [Getting Started](Getting-Started)
